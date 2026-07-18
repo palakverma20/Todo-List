@@ -76,22 +76,23 @@ function App() {
   return (
     <>
     <Navbar/>
-    <div className="container sm:w-7/12 w-9/12 mx-auto my-5 rounded-2xl py-2 px-6 bg-rose-100 min-h-[80vh]">
-    <h1 className='font-bold text-pink-950 text-center md:text-xl my-5 sm:text-lg text-base'>iTask - Manage your Todos at one place</h1>
-      <div className="addTodo my-4">
-        <h2 className='text-pink-900 font-bold my-2 md:text-lg sm:text-base text-sm'>Add a Todo</h2>
-        <input value={todo} onChange={handleChange} className='bg-fuchsia-200 md:text-sm text-xs md:rounded-lg md:px-2.5 sm:px-2 md:py-1 md:w-80 sm:w-60 w-30 px-1 py-0.5 rounded-sm overflow-hidden' type="text" />
+    <div className="container sm:w-7/12 w-10/12 mx-auto my-7 rounded-2xl py-5 sm:px-6 px-3.5 bg-emerald-50 min-h-[80vh]">
+    <h1 className='font-bold text-pink-950 text-center md:text-2xl my-2 sm:text-xl text-lg'>iTask - Manage your Todos at one place</h1>
+      <div className="addTodo my-10">
+        <h2 className='text-cyan-950 font-bold my-2 md:text-lg'>Add a Todo</h2>
+        <input value={todo} onChange={handleChange} className='bg-emerald-100 text-sm md:rounded-lg md:px-2.5 sm:px-2 md:py-1 md:w-80 w-50 px-1 py-0.5 rounded-sm overflow-hidden' type="text" />
         <button className='mx-2' disabled={todo.length==0} onClick={handleAdd}>
         <Button value="Save"/>
         </button>
       </div>
-      <input onChange={toggleFinished} type="checkbox" checked={showFinished} /> <span className='mx-2 md:text-base sm:text-sm text-xs '>Show Finished</span>
-      <h2 className="text-pink-900 md:text-lg sm:text-base text-sm font-bold my-2">Your Todos</h2>
+      <div className='flex items-center gap-3'>
+      <input onChange={toggleFinished} type="checkbox" checked={showFinished} /> <span className='md:text-base text-sm '>Show Finished</span></div>
+      <h2 className="text-cyan-950 md:text-lg font-bold my-4">Your Todos</h2>
       <div className="todos">
-        {todos.length===0 && <div className='md:text-base sm:text-sm text-xs'>No Todos to display</div>}
+        {todos.length===0 && <div className='md:text-base text-sm'>No Todos to display</div>}
         {todos.map(item=>{
         return (showFinished || !item.isCompleted) && <div key={item.id} className="todo flex justify-between items-center md:w-3/4 my-2.5">
-          <div className='flex items-center gap-3 md:text-base sm:text-sm text-xs'>
+          <div className='flex items-center gap-3 md:text-base text-sm'>
             <input type="checkbox" name={item.id} checked={item.isCompleted} onChange={handleChange2} />
             <div className={item.isCompleted?"line-through":""}>{item.todo}</div>
           </div>
